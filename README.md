@@ -58,7 +58,7 @@ Python-Expense-Tracker/
 1. Clone the repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/kinzaych1711/Python-Expense-Tracker.git
 ```
 
 2. Open the project directory:
