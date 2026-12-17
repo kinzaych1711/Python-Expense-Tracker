@@ -4,34 +4,34 @@
 
 Python Expense Tracker is a simple menu-driven command-line application that allows users to record and manage their daily expenses. Users can add expenses, view all recorded expenses, and check overall and category-wise spending summaries.
 
-The application uses Python collections, loops, and input validation to manage expense records. All data is stored in memory during program execution.
+The application is refactored into separate Python modules. It uses reusable functions, input validation, and in-memory data storage.
 
 ## Features
 
 - Add new expenses with description, category, and amount.
 - Display all recorded expenses.
-- Calculate the overall expense total.
+- Calculate overall expense totals.
 - Calculate category-wise expense totals.
 - Display unique expense categories.
 - Validate empty descriptions and categories.
 - Reject invalid and negative amounts.
 - Accept zero amounts.
 - Handle empty expense records.
-- Handle unsupported menu choices.
+- Handle invalid menu choices.
 - Repeat the menu until the user selects Exit.
 
 ## Python Concepts Used
 
 | Concept | Implementation |
 |---|---|
-| List | Stores all expense records. |
-| Dictionary | Stores description, category, and amount for each expense. |
-| Set | Displays unique expense categories. |
-| Tuple | Stores fixed menu choices. |
-| While Loop | Repeats the application menu until Exit. |
-| For Loop | Displays expenses and calculates totals. |
-| Functions | Organizes the application into reusable operations. |
-| Exception Handling | Handles invalid numeric input using try-except. |
+| List | Stores expense records. |
+| Dictionary | Stores details of each expense. |
+| Set | Stores unique expense categories. |
+| Functions | Organize reusable operations. |
+| Modules | Separate expense operations, calculations, and application logic. |
+| While Loop | Repeats the application menu. |
+| For Loop | Displays expenses and category totals. |
+| Exception Handling | Handles invalid numeric input. |
 
 ## Requirements
 
@@ -48,10 +48,32 @@ Python 3.15.3
 ```text
 Python-Expense-Tracker/
 │
+├── main.py
+├── expense.py
+├── calculations.py
 ├── expense_tracker.py
 ├── README.md
 └── .gitignore
 ```
+
+## Module Description
+
+### 1. main.py
+- Acts as the main entry point of the application.
+- Displays the menu and handles user interaction.
+- Imports functions from other modules.
+- Manages the expense list during program execution.
+
+### 2. expense.py
+- Contains reusable functions for adding and listing expenses.
+- Accepts expense data through function parameters.
+- Returns useful results instead of handling user input.
+
+### 3. calculations.py
+- Calculates the overall expense total.
+- Calculates category-wise expense totals.
+- Returns unique expense categories.
+- Performs calculations without interactive input.
 
 ## Setup Instructions
 
@@ -67,30 +89,24 @@ git clone https://github.com/kinzaych1711/Python-Expense-Tracker.git
 cd Python-Expense-Tracker
 ```
 
-3. Verify the Python installation:
+3. Verify Python installation:
 
 ```bash
 python --version
 ```
 
-Expected output:
-
-```text
-Python 3.15.3
-```
-
 ## How to Run
 
-Run the application using:
+Run the application from the project directory:
 
 ```bash
-python expense_tracker.py
+python main.py
 ```
 
 On Windows, you can also use:
 
 ```bash
-py expense_tracker.py
+py main.py
 ```
 
 ## Example Interaction
@@ -105,11 +121,9 @@ py expense_tracker.py
 
 Enter your choice: 1
 
-========== ADD EXPENSE ==========
-
-Enter description: Lunch
+Enter description: Grocery
 Enter category: Food
-Enter amount: 500
+Enter amount: 1500
 
 Expense added successfully!
 
@@ -117,7 +131,7 @@ Enter your choice: 1
 
 Enter description: Bus Fare
 Enter category: Transport
-Enter amount: 100
+Enter amount: 500
 
 Expense added successfully!
 
@@ -125,11 +139,11 @@ Enter your choice: 3
 
 ========== EXPENSE SUMMARY ==========
 
-Overall Total: Rs. 600.00
+Overall Total: Rs. 2000.00
 
 Category-wise Totals:
-Food: Rs. 500.00
-Transport: Rs. 100.00
+Food: Rs. 1500.00
+Transport: Rs. 500.00
 
 Unique Categories:
 Food
@@ -143,10 +157,9 @@ Goodbye!
 
 ## Input Validation
 
-The application handles the following invalid inputs:
+The application handles the following cases:
 
-- Empty expense descriptions are rejected.
-- Empty expense categories are rejected.
+- Empty descriptions and categories are rejected.
 - Non-numeric amounts are rejected.
 - Negative amounts are rejected.
 - Zero amounts are accepted.
@@ -155,7 +168,9 @@ The application handles the following invalid inputs:
 
 ## Data Storage
 
-All expense records are stored in a Python list of dictionaries during program execution. The data is temporary and is not saved to a file or database. Expenses are cleared when the application terminates.
+All expense records are stored in a Python list of dictionaries during program execution. The expense list is initialized inside the main function and passed to other functions when required.
+
+No persistent storage is used. Expenses are cleared when the application terminates.
 
 ## Author
 
@@ -163,4 +178,4 @@ Kinza Ramzan
 
 ## Project Status
 
-Completed – Day 3 Python Assignment.
+Completed – Day 4 Python Assignment.
